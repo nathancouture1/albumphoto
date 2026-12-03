@@ -7,8 +7,8 @@ Route::get('/', [FirstController::class, 'index'])->name("index");
 Route::get('/album/{id}', [FirstController::class, 'album'])->where('id', '[0-9]+')->name("album");
 
 Route::middleware(["auth"])->group(function(){
-    Route::get('/album/{id}/photos', [FirstController::class, 'formulaireurl'])->where('id', '[0-9]+')->name('formulaireurl');
-    Route::post('/album/{id}/photos', [FirstController::class, 'ajouterphoto'])->where('id', '[0-9]+')->name('ajouterphoto');
+    Route::get('/album/{id}/ajouterphotourl', [FirstController::class, 'formulaireurl'])->where('id', '[0-9]+')->name('formulaireurl');
+    Route::post('/album/{id}/ajouterphotourl', [FirstController::class, 'ajouterphoto'])->where('id', '[0-9]+')->name('ajouterphoto');
 });
 
 Route::get('/album/{id}/upload', [FirstController::class, 'formulaireupload'])->where('id', '[0-9]+')->name('formulaireupload');

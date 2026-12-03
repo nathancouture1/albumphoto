@@ -105,6 +105,10 @@
     font-size: 17px;
 }
 
+#index .carte-user i, #index .carte-date i{
+    color: #6366f1;
+}
+
 #index #formsearch {
     margin: 0 auto;
     position: relative;
@@ -117,12 +121,15 @@
     position: absolute;
     left: 10px;
     font-size: 15px;
+    color: #6366f1;
 }
 
 #index #searchtd {
     width: 100%;
-    border: 2px solid black;
     padding-left: 32px;
+    border: 2px solid #4f46e5;
+    padding-top: 5px;
+    padding-bottom: 5px;
 }
 
 #album #retour{
@@ -337,4 +344,95 @@
 
 #album .tags{
     margin-bottom: 10px;
+}
+
+.forms{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 90vh;
+    padding: 20px;
+}
+
+.forms form{
+    width: 100%;
+    max-width: 360px;
+    border: 2px solid #c7d2fe;
+    border-radius: 25px;
+    padding: 28px;
+    text-align: center;
+}
+
+.forms h1{
+    margin: 20px 0;
+    font-size: 22px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.forms h1 i{
+    color: #4f46e5;
+    margin-right: 8px;
+}
+
+.forms .champ{
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 12px;
+}
+
+.forms .champ i{
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #6366f1;
+    font-size: 15px;
+}
+
+.forms .champ input{
+    border: 2px solid #c7d2fe;
+    border-radius: 12px;
+    padding: 11px 40px;
+    font-size: 14px;
+}
+
+.forms .champ #boutonupload{
+    border: 2px solid #c7d2fe;
+    border-radius: 12px;
+    padding: 11px 40px;
+    font-size: 14px;
+    text-align: left;
+    color:#4f46e5;
+    cursor: pointer;
+}
+
+.forms input[type="submit"]{
+    width: 100%;
+    margin-top: 6px;
+    padding: 11px;
+    border: none;
+    border-radius: 25px;
+    background-color: #4f46e5;
+    color: white;
+    font-size: 15px;
+}
+
+.forms input[type="submit"]:hover{
+    background-color: #3730a3;
+    transform: translateY(-2px);
+}
+
+.forms .bas{
+    margin: 18px 0;
+    font-size: 14px;
+    color: #555;
+}
+
+.forms .bas a{
+    color: #4f46e5;
+}
+
+.forms input[type="file"]{
+    display: none;
 }

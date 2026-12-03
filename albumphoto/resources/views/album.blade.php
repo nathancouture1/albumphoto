@@ -49,6 +49,9 @@
                         <span> #{{ $tagphoto->nom }}</span>
                     @endforeach
                 </div>
+                <div id="note">
+                    <p>Note : {{ $photo->note }}</p>
+                </div>
             </div>
             
             <form method="POST" action="{{ route('supprimerphoto', ['id' => $photo->id]) }}">

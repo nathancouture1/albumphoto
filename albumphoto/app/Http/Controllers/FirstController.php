@@ -25,12 +25,12 @@ class FirstController extends Controller
     foreach($albums as $album){
         $photos[$album->id] = DB::selectOne("SELECT * FROM photos WHERE album_id = ? ORDER BY id LIMIT 1", [$album->id]);
     }
-   
+    
     return view("index", compact("albums", "search", "photos"));
 }
 
 public function album($id, Request $request){
-    $request->validate(["searchtitre" => "nullable|string"]);
+    $request->validate(["searchtitre" => "nullable|string|min:1", "note" => "nullable|min:1|max:5"]);
     $search = $request->input("searchtitre");
     $tagActif = $request->input("tag");
     $noteActive = $request->input("note");
@@ -84,7 +84,7 @@ public function formulaireupload($id){
     return view("formulaireupload", compact("id"));
 }
 public function ajouterphoto($id, Request $request){
-        $request->validate(["titrephoto" => "required|string", "urlphoto" => "required|url", "note" => "required|integer|min:1|max:5", "tags" =>"nullable|string"]);
+        $request->validate(["titrephoto" => "required|string|min:1", "urlphoto" => "required|url", "note" => "required|integer|min:1|max:5", "tags" =>"nullable|string|min:1"]);
         
         DB::insert("INSERT INTO photos(titre, url, note, album_id) VALUES(?, ?, ?, ?)", [$request->input("titrephoto"), $request->input("urlphoto"), $request->input("note"), $id]);
         
@@ -116,7 +116,7 @@ public function ajouterphoto($id, Request $request){
     }
 
 public function uploadphoto($id, Request $request){
-    $request->validate(["titrephoto" => "required|string", "note" => "required|integer|min:1|max:5", "ajoutphoto" => "required|image"]);
+    $request->validate(["titrephoto" => "required|string|min:1", "ajoutphoto" => "required|image", "note" => "required|integer|min:1|max:5", "tags" =>"nullable|string|min:1"]);
     $fichier = $request->file('ajoutphoto');
     $nom = $request->input('titrephoto') . '.' . $fichier->extension();
     $fichier->move(public_path('photos'), $nom);

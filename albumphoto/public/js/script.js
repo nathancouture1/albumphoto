@@ -13,7 +13,7 @@ backlight.addEventListener("click", function () {
     backlight.classList.remove("ouverte");
 });
 
-document.addEventListener("keydown", function (e) {
+document.addEventListener("keydown", e => {
     if (e.key == "Escape") {
             backlight.classList.remove("ouverte");
     }
